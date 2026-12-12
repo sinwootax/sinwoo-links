@@ -128,7 +128,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 .main{min-width:0}
 .side{display:none}
 @media (min-width:900px){
-  .layout{grid-template-columns:228px minmax(0,1fr);align-items:start}
+  .layout{grid-template-columns:max-content minmax(0,1fr);align-items:start}
   .side{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);padding-top:10px}
   .chips{display:none}
   html{scroll-padding-top:80px}
@@ -143,8 +143,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 .side-h:hover{background:var(--soft)}
 .side-h[aria-current="true"]{background:var(--c-bg);color:var(--c)}
 .side-h[aria-current="true"] span{color:var(--c)}
-.side ul{list-style:none;margin:2px 0 6px;padding:0 0 0 12px;border-left:2px solid var(--c-bg);margin-left:11px}
-.side li a{display:block;padding:4px 8px;font-size:13px;color:var(--muted);text-decoration:none;border-radius:7px;line-height:1.4}
+.side ul{list-style:none;margin:2px 0 6px;padding:0 0 0 8px;border-left:2px solid var(--c-bg);margin-left:11px}
+.side li a{display:block;padding:4px 8px;font-size:13px;color:var(--muted);text-decoration:none;border-radius:7px;line-height:1.4;white-space:nowrap}
 .side li a:hover{color:var(--c);background:var(--soft)}
 
 /* 로그인 화면 */
