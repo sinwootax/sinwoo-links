@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>신우 업무 링크 모음</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/*__CSS__*/
+.gate{min-height:80vh;display:grid;place-items:center;padding-block:40px}
+.gate form{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:26px 24px;width:min(100%,360px);display:grid;gap:14px}
+.gate .brand{justify-content:center}
+.gate h1{font-size:21px}
+.gate label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.gate input[type=password]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.gate .row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.gate button{font:inherit;font-size:15px;font-weight:500;border:0;border-radius:10px;padding:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.gate button:disabled{opacity:.6;cursor:wait}
+.gate .err{color:var(--seal);font-size:13px;min-height:1.2em;margin:0}
+.logout{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.logout:hover{color:var(--ink);border-color:var(--muted)}
+/* fix */.cred-row span.k{width:auto;min-width:2.8em;white-space:nowrap}
+button.go{border:0;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form id="login" autocomplete="on">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">信<br>友</div>
+      <h1>신우 업무 링크</h1>
+    </div>
+    <input type="text" name="username" value="sinwoo" autocomplete="username" hidden>
+    <label for="pw">비밀번호
+      <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    </label>
+    <label class="row" for="remember"><input id="remember" type="checkbox"> 이 기기에서 로그인 유지</label>
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit" id="go">들어가기</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+<!--__BODY__-->
+</div>
+
+<script>
+var PAYLOAD = __PAYLOAD__;
+var KEY = null, LINKS = [];
+var STORE = 'sinwoo-links-key';
+
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function b64e(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+
+function deriveKey(pw){
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']).then(function(base){
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64d(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:'SHA-256'},
+      base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+  });
+}
+function unlock(key){
+  return crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(PAYLOAD.iv)}, key, b64d(PAYLOAD.ct)).then(function(buf){
+    LINKS = JSON.parse(new TextDecoder().decode(buf));
+    KEY = key;
+    document.getElementById('gate').hidden = true;
+    document.getElementById('app').hidden = false;
+    render();
+  });
+}
+function saveKey(key){
+  return crypto.subtle.exportKey('raw', key).then(function(raw){
+    try{ localStorage.setItem(STORE, PAYLOAD.salt + '.' + b64e(raw)) }catch(e){}
+  });
+}
+function tryStored(){
+  var v=null; try{ v=localStorage.getItem(STORE) }catch(e){}
+  if(!v) return Promise.reject();
+  var p=v.split('.');
+  if(p[0]!==PAYLOAD.salt){ try{localStorage.removeItem(STORE)}catch(e){}; return Promise.reject(); }
+  return crypto.subtle.importKey('raw', b64d(p[1]), {name:'AES-GCM'}, true, ['decrypt']).then(unlock);
+}
+
+document.getElementById('login').addEventListener('submit', function(e){
+  e.preventDefault();
+  var pw=document.getElementById('pw').value, btn=document.getElementById('go'), err=document.getElementById('err');
+  if(!window.crypto || !crypto.subtle){ err.textContent='이 브라우저에서는 열 수 없습니다. 크롬이나 엣지로 열어 주세요.'; return; }
+  btn.disabled=true; btn.textContent='확인 중…'; err.textContent='';
+  var k;
+  deriveKey(pw).then(function(key){ k=key; return unlock(key); })
+    .then(function(){ if(document.getElementById('remember').checked) return saveKey(k); })
+    .catch(function(){ err.textContent='비밀번호가 맞지 않습니다. 다시 입력해 주세요.'; document.getElementById('pw').select(); })
+    .then(function(){ btn.disabled=false; btn.textContent='들어가기'; });
+});
+function logout(){ try{localStorage.removeItem(STORE)}catch(e){}; location.reload(); }
+
+function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
+function host(u){try{return new URL(u).host.replace(/^[^@]*@/,'')}catch(e){return u||''}}
+
+function copy(text, btn){
+  var done=function(){var o=btn.textContent;btn.textContent='복사됨';setTimeout(function(){btn.textContent=o},1200)};
+  try{ navigator.clipboard.writeText(text).then(done,fallback) }catch(e){fallback()}
+  function fallback(){
+    var code=btn.closest('.cred-row').querySelector('code');
+    code.textContent=text; code.dataset.shown='1';
+    var r=document.createRange(); r.selectNodeContents(code);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent='선택됨'; setTimeout(function(){btn.textContent='복사'},1500);
+  }
+}
+
+function credBox(rows){
+  var box=el('div','cred');
+  rows.forEach(function(r){
+    var row=el('div','cred-row'); row.appendChild(el('span','k',r[0]));
+    var secret=r[0]!=='아이디';
+    var code=el('code',null,secret?'••••••••':r[1]);
+    row.appendChild(code);
+    if(secret){
+      var show=el('button','mini','보기'); show.type='button'; show.setAttribute('aria-label',r[0]+' 보기');
+      show.onclick=function(){var on=code.dataset.shown==='1'; code.textContent=on?'••••••••':r[1]; code.dataset.shown=on?'':'1'; show.textContent=on?'보기':'숨김'};
+      row.appendChild(show);
+    }
+    var c=el('button','mini','복사'); c.type='button'; c.setAttribute('aria-label',r[0]+' 복사');
+    c.onclick=function(){copy(r[1],c)};
+    row.appendChild(c); box.appendChild(row);
+  });
+  return box;
+}
+
+function zipBtn(){
+  var b=el('button','go','설치파일 내려받기 (zip)'); b.type='button';
+  b.onclick=function(){
+    var o=b.textContent; b.textContent='준비 중…';
+    fetch('files/kakao.bin').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(buf){
+      var u=new Uint8Array(buf);
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, KEY, u.slice(12));
+    }).then(function(plain){
+      var url=URL.createObjectURL(new Blob([plain],{type:'application/zip'}));
+      var a=document.createElement('a'); a.href=url; a.download='카톡발송_설치.zip';
+      document.body.appendChild(a); a.click(); setTimeout(function(){a.remove()},1000);
+      setTimeout(function(){URL.revokeObjectURL(url)},10000);
+      b.textContent='내려받았습니다'; setTimeout(function(){b.textContent=o},2500);
+    }).catch(function(){ b.textContent='실패 - 다시 시도'; setTimeout(function(){b.textContent=o},3000); });
+  };
+  return b;
+}
+
+function card(l){
+  var c=el('article','card');
+  c.appendChild(el('h3',null,l.t));
+  c.appendChild(el('p',null,l.d));
+  if(l.dl){
+    c.appendChild(el('div','note','받은 exe를 실행하세요. "Windows의 PC 보호" 창이 뜨면 "추가 정보 → 실행"을 누르면 됩니다. 카카오톡 PC버전이 로그인된 Windows PC에서 사용합니다.'));
+    var ex=el('a','go','exe 파일 바로 받기 (구글 드라이브) ↗');ex.href='https://drive.google.com/uc?export=download&id=1ARea1dAipX1shCdog7z2Xbh8c43H-ylO';ex.target='_blank';ex.rel='noopener noreferrer';
+    ex.style.marginTop='auto';
+    c.appendChild(ex);
+    return c;
+  }
+  if(l.cred){c.appendChild(credBox(l.cred)); if(l.note)c.appendChild(el('div','note',l.note));}
+  if(l.qr){var qb=el('div','qr'); qb.innerHTML=l.qr; c.appendChild(qb); c.appendChild(el('div','note','휴대폰 카메라로 QR 코드를 비추면 열립니다.'));}
+  c.appendChild(el('div','host',l.shown?host(l.shown):host(l.u)));
+  var a=el('a','go','열기 ↗'); a.href=l.u; a.target='_blank'; a.rel='noopener noreferrer';
+  a.setAttribute('aria-label',l.t+' 열기');
+  c.appendChild(a);
+  return c;
+}
+
+var q='';
+var CATS=['업무관련','수임관련','보수관련','기타'];
+function render(){
+  var g=document.getElementById('grid'); g.textContent=''; var total=0;
+  CATS.forEach(function(name){
+    var items=LINKS.filter(function(l){return l.c===name&&(!q||(l.t+' '+l.d+' '+name+' '+host(l.u)).toLowerCase().indexOf(q)>-1)});
+    if(!items.length)return;
+    total+=items.length;
+    var sec=el('div','cat'); var h=el('h2',null,name); h.appendChild(el('span','n',items.length+'개')); sec.appendChild(h);
+    var grid=el('div','grid'); items.forEach(function(l){grid.appendChild(card(l))}); sec.appendChild(grid); g.appendChild(sec);
+  });
+  if(!total)g.appendChild(el('div','empty','일치하는 링크가 없습니다.'));
+  document.getElementById('count').textContent=total+'개';
+}
+document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
+document.getElementById('logout').addEventListener('click',logout);
+tryStored().catch(function(){});
+</script>
+</body>
+</html>

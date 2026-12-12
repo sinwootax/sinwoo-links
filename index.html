@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>신우 업무 링크 모음</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Layout: 상단 사무소 명판 → 검색 바 → 하나의 카드 그리드 */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --ink:#14203a; --muted:#5b6780; --line:#d9deea;
+  --accent:#2f3f9e; --accent-ink:#ffffff; --seal:#b4322b;
+  --display:'Noto Serif KR','Batang',serif; --body:'Noto Sans KR','Malgun Gothic',sans-serif;
+  --shadow:0 1px 2px rgba(20,32,58,.06),0 6px 20px rgba(20,32,58,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#151e33; --ink:#e8ecf6; --muted:#98a4bf; --line:#27324d;
+  --accent:#9aa8ff; --accent-ink:#0d1424; --seal:#ff7d73;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#151e33; --ink:#e8ecf6; --muted:#98a4bf; --line:#27324d;
+  --accent:#9aa8ff; --accent-ink:#0d1424; --seal:#ff7d73;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:840px;margin:0 auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+header{padding-block:32px 22px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;gap:16px;align-items:center;min-width:0}
+.seal{width:46px;height:46px;border:2px solid var(--seal);color:var(--seal);border-radius:6px;display:grid;place-items:center;
+  font-family:var(--display);font-weight:700;font-size:19px;line-height:1.05;text-align:center;flex:none;transform:rotate(-4deg)}
+h1{font-family:var(--display);font-size:clamp(22px,4vw,30px);line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.office{font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;line-height:1.7}
+.office b{color:var(--ink);font-weight:500}
+.office .nums{display:flex;gap:14px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:560px){.office{text-align:left}.office .nums{justify-content:flex-start}}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;
+  display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.search{flex:1;min-width:0}
+.search input{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.search input::placeholder{color:var(--muted)}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.grid{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:11px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0;font-size:17px;line-height:1.35;text-wrap:balance}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.host{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:14px;font-weight:500;
+  padding:7px 12px;border-radius:9px;color:var(--accent-ink);background:var(--accent);transition:filter .15s}
+.go:hover{filter:brightness(1.1)}
+
+.cred{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px;font-size:13px}
+.cred-row{display:flex;align-items:center;gap:8px;min-width:0}
+.cred-row span.k{color:var(--muted);width:2.6em;flex:none}
+.cred-row code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;flex:1;min-width:0;overflow-wrap:anywhere}
+.mini{font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer}
+.mini:hover{border-color:var(--muted)}
+.note{font-size:12px;color:var(--muted)}
+.cats{margin-top:18px;display:grid;gap:26px}
+.cat h2{margin:0;font-family:var(--display);font-size:18px;display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cat h2 .n{font-family:var(--body);font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.cat .grid{margin-top:12px}
+.qr{background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line);width:min(100%,200px);align-self:center}
+.qr svg{display:block;width:100%;height:auto}
+.empty{grid-column:1/-1;color:var(--muted);padding:28px 0;text-align:center;font-size:14px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.gate{min-height:80vh;display:grid;place-items:center;padding-block:40px}
+.gate form{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:26px 24px;width:min(100%,360px);display:grid;gap:14px}
+.gate .brand{justify-content:center}
+.gate h1{font-size:21px}
+.gate label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.gate input[type=password]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.gate .row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.gate button{font:inherit;font-size:15px;font-weight:500;border:0;border-radius:10px;padding:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.gate button:disabled{opacity:.6;cursor:wait}
+.gate .err{color:var(--seal);font-size:13px;min-height:1.2em;margin:0}
+.logout{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.logout:hover{color:var(--ink);border-color:var(--muted)}
+/* fix */.cred-row span.k{width:auto;min-width:2.8em;white-space:nowrap}
+button.go{border:0;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form id="login" autocomplete="on">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">信<br>友</div>
+      <h1>신우 업무 링크</h1>
+    </div>
+    <input type="text" name="username" value="sinwoo" autocomplete="username" hidden>
+    <label for="pw">비밀번호
+      <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    </label>
+    <label class="row" for="remember"><input id="remember" type="checkbox"> 이 기기에서 로그인 유지</label>
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit" id="go">들어가기</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="seal" aria-hidden="true">信<br>友</div>
+      <div>
+        <h1>신우세무회계사무소 업무 링크</h1>
+        <p class="sub">자주 쓰는 서식과 사이트를 한곳에 모았습니다.</p>
+      </div>
+    </div>
+    <div class="office">
+      (04376) 서울특별시 용산구 새창로 217, 1303호<br>
+      <span class="nums"><span>전화 <b>02-792-3579</b></span><span>팩스 <b>0508-118-1179</b></span></span>
+      <a href="https://www.swtax.co.kr/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:500">홈페이지 www.swtax.co.kr ↗</a>
+    </div>
+  </header>
+
+  <div class="bar">
+    <label class="search"><input id="q" type="search" placeholder="링크 검색 (예: 급여, 위임장, 주차)" aria-label="링크 검색"></label>
+    <span class="count" id="count"></span>
+    <button type="button" class="logout" id="logout">로그아웃</button>
+  </div>
+
+  <div class="cats" id="grid"></div>
+
+  <footer>이 페이지는 비밀번호로 잠겨 있습니다. 공용 PC에서는 사용 후 로그아웃해 주세요.</footer>
+</div>
+
+
+</div>
+
+<script>
+var PAYLOAD = {"v": 1, "iter": 310000, "salt": "ZcvWcRGkkoZ68bHG/LEGlg==", "iv": "/zcMN9UzZsDJG/QS", "ct": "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"};
+var KEY = null, LINKS = [];
+var STORE = 'sinwoo-links-key';
+
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function b64e(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+
+function deriveKey(pw){
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']).then(function(base){
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64d(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:'SHA-256'},
+      base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+  });
+}
+function unlock(key){
+  return crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(PAYLOAD.iv)}, key, b64d(PAYLOAD.ct)).then(function(buf){
+    LINKS = JSON.parse(new TextDecoder().decode(buf));
+    KEY = key;
+    document.getElementById('gate').hidden = true;
+    document.getElementById('app').hidden = false;
+    render();
+  });
+}
+function saveKey(key){
+  return crypto.subtle.exportKey('raw', key).then(function(raw){
+    try{ localStorage.setItem(STORE, PAYLOAD.salt + '.' + b64e(raw)) }catch(e){}
+  });
+}
+function tryStored(){
+  var v=null; try{ v=localStorage.getItem(STORE) }catch(e){}
+  if(!v) return Promise.reject();
+  var p=v.split('.');
+  if(p[0]!==PAYLOAD.salt){ try{localStorage.removeItem(STORE)}catch(e){}; return Promise.reject(); }
+  return crypto.subtle.importKey('raw', b64d(p[1]), {name:'AES-GCM'}, true, ['decrypt']).then(unlock);
+}
+
+document.getElementById('login').addEventListener('submit', function(e){
+  e.preventDefault();
+  var pw=document.getElementById('pw').value, btn=document.getElementById('go'), err=document.getElementById('err');
+  if(!window.crypto || !crypto.subtle){ err.textContent='이 브라우저에서는 열 수 없습니다. 크롬이나 엣지로 열어 주세요.'; return; }
+  btn.disabled=true; btn.textContent='확인 중…'; err.textContent='';
+  var k;
+  deriveKey(pw).then(function(key){ k=key; return unlock(key); })
+    .then(function(){ if(document.getElementById('remember').checked) return saveKey(k); })
+    .catch(function(){ err.textContent='비밀번호가 맞지 않습니다. 다시 입력해 주세요.'; document.getElementById('pw').select(); })
+    .then(function(){ btn.disabled=false; btn.textContent='들어가기'; });
+});
+function logout(){ try{localStorage.removeItem(STORE)}catch(e){}; location.reload(); }
+
+function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
+function host(u){try{return new URL(u).host.replace(/^[^@]*@/,'')}catch(e){return u||''}}
+
+function copy(text, btn){
+  var done=function(){var o=btn.textContent;btn.textContent='복사됨';setTimeout(function(){btn.textContent=o},1200)};
+  try{ navigator.clipboard.writeText(text).then(done,fallback) }catch(e){fallback()}
+  function fallback(){
+    var code=btn.closest('.cred-row').querySelector('code');
+    code.textContent=text; code.dataset.shown='1';
+    var r=document.createRange(); r.selectNodeContents(code);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent='선택됨'; setTimeout(function(){btn.textContent='복사'},1500);
+  }
+}
+
+function credBox(rows){
+  var box=el('div','cred');
+  rows.forEach(function(r){
+    var row=el('div','cred-row'); row.appendChild(el('span','k',r[0]));
+    var secret=r[0]!=='아이디';
+    var code=el('code',null,secret?'••••••••':r[1]);
+    row.appendChild(code);
+    if(secret){
+      var show=el('button','mini','보기'); show.type='button'; show.setAttribute('aria-label',r[0]+' 보기');
+      show.onclick=function(){var on=code.dataset.shown==='1'; code.textContent=on?'••••••••':r[1]; code.dataset.shown=on?'':'1'; show.textContent=on?'보기':'숨김'};
+      row.appendChild(show);
+    }
+    var c=el('button','mini','복사'); c.type='button'; c.setAttribute('aria-label',r[0]+' 복사');
+    c.onclick=function(){copy(r[1],c)};
+    row.appendChild(c); box.appendChild(row);
+  });
+  return box;
+}
+
+function zipBtn(){
+  var b=el('button','go','설치파일 내려받기 (zip)'); b.type='button';
+  b.onclick=function(){
+    var o=b.textContent; b.textContent='준비 중…';
+    fetch('files/kakao.bin').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(buf){
+      var u=new Uint8Array(buf);
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, KEY, u.slice(12));
+    }).then(function(plain){
+      var url=URL.createObjectURL(new Blob([plain],{type:'application/zip'}));
+      var a=document.createElement('a'); a.href=url; a.download='카톡발송_설치.zip';
+      document.body.appendChild(a); a.click(); setTimeout(function(){a.remove()},1000);
+      setTimeout(function(){URL.revokeObjectURL(url)},10000);
+      b.textContent='내려받았습니다'; setTimeout(function(){b.textContent=o},2500);
+    }).catch(function(){ b.textContent='실패 - 다시 시도'; setTimeout(function(){b.textContent=o},3000); });
+  };
+  return b;
+}
+
+function card(l){
+  var c=el('article','card');
+  c.appendChild(el('h3',null,l.t));
+  c.appendChild(el('p',null,l.d));
+  if(l.dl){
+    c.appendChild(el('div','note','받은 exe를 실행하세요. "Windows의 PC 보호" 창이 뜨면 "추가 정보 → 실행"을 누르면 됩니다. 카카오톡 PC버전이 로그인된 Windows PC에서 사용합니다.'));
+    var ex=el('a','go','exe 파일 바로 받기 (구글 드라이브) ↗');ex.href='https://drive.google.com/uc?export=download&id=1ARea1dAipX1shCdog7z2Xbh8c43H-ylO';ex.target='_blank';ex.rel='noopener noreferrer';
+    ex.style.marginTop='auto';
+    c.appendChild(ex);
+    return c;
+  }
+  if(l.cred){c.appendChild(credBox(l.cred)); if(l.note)c.appendChild(el('div','note',l.note));}
+  if(l.qr){var qb=el('div','qr'); qb.innerHTML=l.qr; c.appendChild(qb); c.appendChild(el('div','note','휴대폰 카메라로 QR 코드를 비추면 열립니다.'));}
+  c.appendChild(el('div','host',l.shown?host(l.shown):host(l.u)));
+  var a=el('a','go','열기 ↗'); a.href=l.u; a.target='_blank'; a.rel='noopener noreferrer';
+  a.setAttribute('aria-label',l.t+' 열기');
+  c.appendChild(a);
+  return c;
+}
+
+var q='';
+var CATS=['업무관련','수임관련','보수관련','기타'];
+function render(){
+  var g=document.getElementById('grid'); g.textContent=''; var total=0;
+  CATS.forEach(function(name){
+    var items=LINKS.filter(function(l){return l.c===name&&(!q||(l.t+' '+l.d+' '+name+' '+host(l.u)).toLowerCase().indexOf(q)>-1)});
+    if(!items.length)return;
+    total+=items.length;
+    var sec=el('div','cat'); var h=el('h2',null,name); h.appendChild(el('span','n',items.length+'개')); sec.appendChild(h);
+    var grid=el('div','grid'); items.forEach(function(l){grid.appendChild(card(l))}); sec.appendChild(grid); g.appendChild(sec);
+  });
+  if(!total)g.appendChild(el('div','empty','일치하는 링크가 없습니다.'));
+  document.getElementById('count').textContent=total+'개';
+}
+document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
+document.getElementById('logout').addEventListener('click',logout);
+tryStored().catch(function(){});
+</script>
+</body>
+</html>
