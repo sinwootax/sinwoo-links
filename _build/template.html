@@ -44,7 +44,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:env(safe-area-inset-top,0px) 48px}
 [hidden]{display:none!important}
-.wrap{max-width:1000px;margin:0 auto}
+.wrap{max-width:1180px;margin:0 auto}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 button{font:inherit;color:inherit}
 
@@ -123,6 +123,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .empty{color:var(--muted);padding:40px 0;text-align:center;font-size:14px}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 
+/* 왼쪽 목록 */
+.layout{display:grid;gap:28px}
+.main{min-width:0}
+.side{display:none}
+@media (min-width:900px){
+  .layout{grid-template-columns:228px minmax(0,1fr);align-items:start}
+  .side{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);padding-top:10px}
+  .chips{display:none}
+  html{scroll-padding-top:80px}
+}
+.side-in{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 10px 10px;
+  max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:thin}
+.side-title{margin:0 8px 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.side-cat{margin-bottom:6px}
+.side-h{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13.5px}
+.side-h i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.side-h span{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.side-h:hover{background:var(--soft)}
+.side-h[aria-current="true"]{background:var(--c-bg);color:var(--c)}
+.side-h[aria-current="true"] span{color:var(--c)}
+.side ul{list-style:none;margin:2px 0 6px;padding:0 0 0 12px;border-left:2px solid var(--c-bg);margin-left:11px}
+.side li a{display:block;padding:4px 8px;font-size:13px;color:var(--muted);text-decoration:none;border-radius:7px;line-height:1.4}
+.side li a:hover{color:var(--c);background:var(--soft)}
+
 /* 로그인 화면 */
 .gate{min-height:86vh;display:grid;place-items:center;padding-block:40px}
 .gate form{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-h);padding:30px 26px 26px;width:min(100%,360px);display:grid;gap:14px}
@@ -190,6 +214,14 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     </div>
   </header>
 
+  <div class="layout">
+  <aside class="side" aria-label="전체 목록">
+    <div class="side-in">
+      <p class="side-title">전체 목록</p>
+      <nav id="side"></nav>
+    </div>
+  </aside>
+  <main class="main">
   <div class="bar">
     <div class="bar-row">
       <label class="search">
@@ -204,6 +236,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   <div class="cats" id="grid"></div>
 
   <footer>이 페이지는 비밀번호로 잠겨 있습니다. 공용 PC에서는 사용 후 로그아웃해 주세요.</footer>
+  </main>
+  </div>
 </div>
 </div>
 
@@ -227,7 +261,7 @@ function unlock(key){
     KEY = key;
     document.getElementById('gate').hidden = true;
     document.getElementById('app').hidden = false;
-    render();
+    renderSide(); render();
   });
 }
 function saveKey(key){
@@ -260,7 +294,7 @@ function logout(){ try{localStorage.removeItem(STORE)}catch(e){}; location.reloa
 var CATS=[
   {name:'업무관련', id:'work',   icon:'<path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/><path d="M4 12h16"/>'},
   {name:'수임관련', id:'client', icon:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h5"/>'},
-  {name:'보수관련', id:'fee',    icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'},
+  {name:'수임료관련', id:'fee',    icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'},
   {name:'기타',     id:'etc',    icon:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'}
 ];
 var MONO={'플랫폼세무사회':'플','26년 급여계산(실수령)':'급','창업중소기업 감면대상 업종표':'감','홈택스':'홈','위택스':'위','국세법령정보':'법',
@@ -346,13 +380,26 @@ function render(){
   if(!total)g.appendChild(el('div','empty','일치하는 링크가 없습니다.'));
   watch();
 }
+function renderSide(){
+  var nav=document.getElementById('side'); nav.textContent='';
+  CATS.forEach(function(cat){
+    var items=LINKS.filter(function(l){return l.c===cat.name}); if(!items.length)return;
+    var box=el('div','side-cat'); catVars(box,cat.id);
+    var h=el('a','side-h'); h.href='#cat-'+cat.id; h.dataset.cat='cat-'+cat.id;
+    h.appendChild(el('i')); h.appendChild(document.createTextNode(cat.name)); h.appendChild(el('span',null,items.length));
+    box.appendChild(h);
+    var ul=el('ul');
+    items.forEach(function(l){var li=el('li'); var a=el('a',null,l.t); a.href=l.dl?DRIVE:l.u; a.target='_blank'; a.rel='noopener noreferrer'; a.title=l.t+' 열기'; li.appendChild(a); ul.appendChild(li);});
+    box.appendChild(ul); nav.appendChild(box);
+  });
+}
 var obs=null;
 function watch(){
   if(obs)obs.disconnect();
   if(!('IntersectionObserver' in window))return;
   obs=new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){
-      document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-current', c.getAttribute('href')==='#'+e.target.id?'true':'false')});
+      document.querySelectorAll('.chip,.side-h').forEach(function(c){c.setAttribute('aria-current', c.getAttribute('href')==='#'+e.target.id?'true':'false')});
     }});
   },{rootMargin:'-130px 0px -60% 0px'});
   document.querySelectorAll('.cat').forEach(function(s){obs.observe(s)});
