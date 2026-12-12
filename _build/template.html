@@ -7,25 +7,149 @@
 <title>신우 업무 링크 모음</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <style>
-html{-webkit-text-size-adjust:100%}
-body{margin:0}
+/* Layout: 상단 명판 → 고정 바(검색·분류 바로가기) → 분류별 타일 격자. 분류마다 고유 색 */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --ink:#172033; --muted:#5d6678; --line:#e1e4ec; --soft:#f7f8fb;
+  --accent:#27378f; --accent-ink:#ffffff; --seal:#b4322b;
+  --c-work:#27378f; --c-work-bg:#e8ebfa;
+  --c-client:#0f7a6c; --c-client-bg:#e0f3ef;
+  --c-fee:#a35a12; --c-fee-bg:#fbefe0;
+  --c-etc:#6b4a9a; --c-etc-bg:#f0eaf8;
+  --display:'Noto Serif KR','Batang',serif; --body:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --shadow:0 1px 2px rgba(23,32,51,.05),0 4px 14px rgba(23,32,51,.05);
+  --shadow-h:0 2px 4px rgba(23,32,51,.06),0 10px 26px rgba(23,32,51,.10);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1320; --surface:#161d2e; --ink:#e7ebf4; --muted:#9aa4b9; --line:#263049; --soft:#1b2335;
+  --accent:#9fb0ff; --accent-ink:#0e1320; --seal:#ff8178;
+  --c-work:#9fb0ff; --c-work-bg:#222c52;
+  --c-client:#5fd3bf; --c-client-bg:#123a34;
+  --c-fee:#f0b26b; --c-fee-bg:#3d2a14;
+  --c-etc:#c5a6f0; --c-etc-bg:#2f2443;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.2); --shadow-h:0 2px 4px rgba(0,0,0,.35),0 10px 26px rgba(0,0,0,.35);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1320; --surface:#161d2e; --ink:#e7ebf4; --muted:#9aa4b9; --line:#263049; --soft:#1b2335;
+  --accent:#9fb0ff; --accent-ink:#0e1320; --seal:#ff8178;
+  --c-work:#9fb0ff; --c-work-bg:#222c52;
+  --c-client:#5fd3bf; --c-client-bg:#123a34;
+  --c-fee:#f0b26b; --c-fee-bg:#3d2a14;
+  --c-etc:#c5a6f0; --c-etc-bg:#2f2443;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.2); --shadow-h:0 2px 4px rgba(0,0,0,.35),0 10px 26px rgba(0,0,0,.35);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:env(safe-area-inset-top,0px) 48px}
 [hidden]{display:none!important}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-/*__CSS__*/
-.gate{min-height:80vh;display:grid;place-items:center;padding-block:40px}
-.gate form{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:26px 24px;width:min(100%,360px);display:grid;gap:14px}
-.gate .brand{justify-content:center}
-.gate h1{font-size:21px}
+.wrap{max-width:1000px;margin:0 auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+button{font:inherit;color:inherit}
+
+/* 명판 */
+header{padding-block:26px 18px;display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.seal{width:44px;height:44px;border:2px solid var(--seal);color:var(--seal);border-radius:6px;display:grid;place-items:center;
+  font-family:var(--display);font-weight:700;font-size:18px;line-height:1.05;text-align:center;flex:none;transform:rotate(-4deg)}
+h1{font-family:var(--display);font-size:clamp(20px,3.4vw,26px);line-height:1.25;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.office{font-size:12.5px;color:var(--muted);display:grid;gap:2px;text-align:right;font-variant-numeric:tabular-nums}
+.office b{color:var(--ink);font-weight:500}
+.office .nums{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.office a{color:var(--accent);text-decoration:none;font-weight:500}
+.office a:hover{text-decoration:underline}
+@media (max-width:600px){.office{text-align:left}.office .nums{justify-content:flex-start}}
+
+/* 고정 바 */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar-row{display:flex;gap:8px;align-items:center}
+.search{flex:1;min-width:0;position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.search input{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 36px}
+.search input::placeholder{color:var(--muted)}
+.logout{font-size:13px;background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.logout:hover{color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:5px 12px 5px 10px;cursor:pointer;text-decoration:none}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip span{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--c)}
+.chip[aria-current="true"]{background:var(--c-bg);border-color:var(--c);color:var(--c)}
+.chip[aria-current="true"] span{color:var(--c)}
+
+/* 분류 */
+.cats{display:grid;gap:30px;margin-top:22px}
+.cat-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.cat-h .bul{width:26px;height:26px;border-radius:8px;background:var(--c-bg);color:var(--c);display:grid;place-items:center;flex:none}
+.cat-h .bul svg{width:15px;height:15px}
+.cat-h h2{margin:0;font-family:var(--display);font-size:18px}
+.cat-h .n{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cat-h .rule{flex:1;height:1px;background:var(--line)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,228px),1fr));gap:12px}
+
+/* 타일 */
+.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;
+  box-shadow:var(--shadow);min-width:0;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-h);border-color:var(--c)}
+.tile:focus-within{border-color:var(--c)}
+.top{display:flex;gap:11px;align-items:center;min-width:0}
+.mono{width:38px;height:38px;border-radius:11px;background:var(--c-bg);color:var(--c);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.tt{min-width:0;flex:1}
+.tile h3{margin:0;font-size:15px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.host{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arrow{color:var(--muted);flex:none;align-self:flex-start;transition:color .15s,transform .15s}
+.arrow svg{width:16px;height:16px;display:block}
+.tile:hover .arrow{color:var(--c);transform:translate(2px,-2px)}
+.tile p{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stretch{position:absolute;inset:0;border-radius:14px;z-index:1}
+.stretch:focus-visible{outline-offset:-2px}
+.above{position:relative;z-index:2}
+
+.cred{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:grid;gap:4px;font-size:12.5px}
+.cred-row{display:flex;align-items:center;gap:6px;min-width:0}
+.cred-row .k{color:var(--muted);font-size:11.5px;width:3.2em;flex:none;white-space:nowrap}
+.cred-row code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{font-size:11.5px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px 8px;cursor:pointer;white-space:nowrap}
+.mini:hover{border-color:var(--c);color:var(--c)}
+.note{font-size:11.5px;color:var(--muted)}
+.qr{background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line);width:132px;align-self:center}
+.qr svg{display:block;width:100%;height:auto}
+.empty{color:var(--muted);padding:40px 0;text-align:center;font-size:14px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+/* 로그인 화면 */
+.gate{min-height:86vh;display:grid;place-items:center;padding-block:40px}
+.gate form{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-h);padding:30px 26px 26px;width:min(100%,360px);display:grid;gap:14px}
+.gate .brand{flex-direction:column;gap:12px;text-align:center}
+.gate h1{font-size:20px}
+.gate .sub{text-align:center}
 .gate label{font-size:13px;color:var(--muted);display:grid;gap:6px}
-.gate input[type=password]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-.gate .row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.gate button{font:inherit;font-size:15px;font-weight:500;border:0;border-radius:10px;padding:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
-.gate button:disabled{opacity:.6;cursor:wait}
+.gate input[type=password]{font:inherit;font-size:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.gate .row{display:flex;align-items:center;gap:8px;font-size:13px}
+.gate .go{font-size:15px;font-weight:500;border:0;border-radius:11px;padding:11px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.gate .go:disabled{opacity:.6;cursor:wait}
 .gate .err{color:var(--seal);font-size:13px;min-height:1.2em;margin:0}
-.logout{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:6px 10px;cursor:pointer;white-space:nowrap}
-.logout:hover{color:var(--ink);border-color:var(--muted)}
-/* fix */.cred-row span.k{width:auto;min-width:2.8em;white-space:nowrap}
-button.go{border:0;cursor:pointer;font-family:inherit}
+
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr 1fr;gap:8px}
+  .tile{padding:11px;gap:8px;border-radius:12px}
+  .stretch{border-radius:12px}
+  .tile p,.arrow{display:none}
+  .tile.wide{grid-column:1/-1}
+  .tile.wide p{display:-webkit-box}
+  .top{gap:9px}
+  .mono{width:32px;height:32px;border-radius:9px;font-size:14px}
+  .tile h3{font-size:14px}
+  .cats{gap:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -34,7 +158,10 @@ button.go{border:0;cursor:pointer;font-family:inherit}
   <form id="login" autocomplete="on">
     <div class="brand">
       <div class="seal" aria-hidden="true">信<br>友</div>
-      <h1>신우 업무 링크</h1>
+      <div>
+        <h1>신우 업무 링크</h1>
+        <p class="sub">신우세무회계사무소 직원 전용</p>
+      </div>
     </div>
     <input type="text" name="username" value="sinwoo" autocomplete="username" hidden>
     <label for="pw">비밀번호
@@ -42,12 +169,42 @@ button.go{border:0;cursor:pointer;font-family:inherit}
     </label>
     <label class="row" for="remember"><input id="remember" type="checkbox"> 이 기기에서 로그인 유지</label>
     <p class="err" id="err" role="alert"></p>
-    <button type="submit" id="go">들어가기</button>
+    <button type="submit" class="go" id="go">들어가기</button>
   </form>
 </div>
 
 <div id="app" hidden>
-<!--__BODY__-->
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="seal" aria-hidden="true">信<br>友</div>
+      <div>
+        <h1>신우세무회계사무소 업무 링크</h1>
+        <p class="sub">자주 쓰는 서식과 사이트를 한곳에 모았습니다.</p>
+      </div>
+    </div>
+    <div class="office">
+      <span>(04376) 서울특별시 용산구 새창로 217, 1303호</span>
+      <span class="nums"><span>전화 <b>02-792-3579</b></span><span>팩스 <b>0508-118-1179</b></span></span>
+      <a href="https://www.swtax.co.kr/" target="_blank" rel="noopener noreferrer">홈페이지 www.swtax.co.kr ↗</a>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="bar-row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="링크 검색 (예: 홈택스, 위임장, 주차)" aria-label="링크 검색">
+      </label>
+      <button type="button" class="logout" id="logout">로그아웃</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="분류 바로가기"></nav>
+  </div>
+
+  <div class="cats" id="grid"></div>
+
+  <footer>이 페이지는 비밀번호로 잠겨 있습니다. 공용 PC에서는 사용 후 로그아웃해 주세요.</footer>
+</div>
 </div>
 
 <script>
@@ -99,8 +256,21 @@ document.getElementById('login').addEventListener('submit', function(e){
 });
 function logout(){ try{localStorage.removeItem(STORE)}catch(e){}; location.reload(); }
 
+/* ---------- 화면 ---------- */
+var CATS=[
+  {name:'업무관련', id:'work',   icon:'<path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/><path d="M4 12h16"/>'},
+  {name:'수임관련', id:'client', icon:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h5"/>'},
+  {name:'보수관련', id:'fee',    icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'},
+  {name:'기타',     id:'etc',    icon:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'}
+];
+var MONO={'플랫폼세무사회':'플','26년 급여계산(실수령)':'급','창업중소기업 감면대상 업종표':'감','홈택스':'홈','위택스':'위','국세법령정보':'법',
+  '고용산재토탈서비스':'산','국민건강보험 EDI':'건','국민연금 EDI':'연','세무대리계약서 작성':'계','4대보험 EDI 위임장':'임',
+  '청구서·견적서·영수증 양식':'청','보수표/세무조정료 계산/청구서':'보','사무실 주차등록':'P','세무사회 교육':'교','연차관리대장':'휴','카톡 선택 발송 설치파일':'톡'};
+var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
 function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
-function host(u){try{return new URL(u).host.replace(/^[^@]*@/,'')}catch(e){return u||''}}
+function host(u){try{return new URL(u).host.replace(/^[^@]*@/,'').replace(/^www\./,'')}catch(e){return u||''}}
+function catVars(node,id){node.style.setProperty('--c','var(--c-'+id+')');node.style.setProperty('--c-bg','var(--c-'+id+'-bg)');}
 
 function copy(text, btn){
   var done=function(){var o=btn.textContent;btn.textContent='복사됨';setTimeout(function(){btn.textContent=o},1200)};
@@ -113,17 +283,16 @@ function copy(text, btn){
     btn.textContent='선택됨'; setTimeout(function(){btn.textContent='복사'},1500);
   }
 }
-
 function credBox(rows){
-  var box=el('div','cred');
+  var box=el('div','cred above');
   rows.forEach(function(r){
     var row=el('div','cred-row'); row.appendChild(el('span','k',r[0]));
     var secret=r[0]!=='아이디';
-    var code=el('code',null,secret?'••••••••':r[1]);
+    var code=el('code',null,secret?'••••••':r[1]);
     row.appendChild(code);
     if(secret){
       var show=el('button','mini','보기'); show.type='button'; show.setAttribute('aria-label',r[0]+' 보기');
-      show.onclick=function(){var on=code.dataset.shown==='1'; code.textContent=on?'••••••••':r[1]; code.dataset.shown=on?'':'1'; show.textContent=on?'보기':'숨김'};
+      show.onclick=function(){var on=code.dataset.shown==='1'; code.textContent=on?'••••••':r[1]; code.dataset.shown=on?'':'1'; show.textContent=on?'보기':'숨김'};
       row.appendChild(show);
     }
     var c=el('button','mini','복사'); c.type='button'; c.setAttribute('aria-label',r[0]+' 복사');
@@ -133,57 +302,60 @@ function credBox(rows){
   return box;
 }
 
-function zipBtn(){
-  var b=el('button','go','설치파일 내려받기 (zip)'); b.type='button';
-  b.onclick=function(){
-    var o=b.textContent; b.textContent='준비 중…';
-    fetch('files/kakao.bin').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(buf){
-      var u=new Uint8Array(buf);
-      return crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, KEY, u.slice(12));
-    }).then(function(plain){
-      var url=URL.createObjectURL(new Blob([plain],{type:'application/zip'}));
-      var a=document.createElement('a'); a.href=url; a.download='카톡발송_설치.zip';
-      document.body.appendChild(a); a.click(); setTimeout(function(){a.remove()},1000);
-      setTimeout(function(){URL.revokeObjectURL(url)},10000);
-      b.textContent='내려받았습니다'; setTimeout(function(){b.textContent=o},2500);
-    }).catch(function(){ b.textContent='실패 - 다시 시도'; setTimeout(function(){b.textContent=o},3000); });
-  };
-  return b;
-}
-
-function card(l){
-  var c=el('article','card');
-  c.appendChild(el('h3',null,l.t));
+var DRIVE='https://drive.google.com/uc?export=download&id=1ARea1dAipX1shCdog7z2Xbh8c43H-ylO';
+function tile(l){
+  var c=el('article','tile');
+  var href=l.dl?DRIVE:l.u;
+  var top=el('div','top');
+  top.appendChild(el('span','mono',MONO[l.t]||l.t.charAt(0)));
+  var tt=el('div','tt'); tt.appendChild(el('h3',null,l.t));
+  tt.appendChild(el('span','host',l.dl?'Windows 설치파일 (exe)':(l.shown?host(l.shown):host(l.u))));
+  top.appendChild(tt);
+  var ar=el('span','arrow'); ar.innerHTML=ARROW; ar.setAttribute('aria-hidden','true'); top.appendChild(ar);
+  c.appendChild(top);
   c.appendChild(el('p',null,l.d));
-  if(l.dl){
-    c.appendChild(el('div','note','받은 exe를 실행하세요. "Windows의 PC 보호" 창이 뜨면 "추가 정보 → 실행"을 누르면 됩니다. 카카오톡 PC버전이 로그인된 Windows PC에서 사용합니다.'));
-    var ex=el('a','go','exe 파일 바로 받기 (구글 드라이브) ↗');ex.href='https://drive.google.com/uc?export=download&id=1ARea1dAipX1shCdog7z2Xbh8c43H-ylO';ex.target='_blank';ex.rel='noopener noreferrer';
-    ex.style.marginTop='auto';
-    c.appendChild(ex);
-    return c;
-  }
-  if(l.cred){c.appendChild(credBox(l.cred)); if(l.note)c.appendChild(el('div','note',l.note));}
+  if(l.cred){c.appendChild(credBox(l.cred));}
   if(l.qr){var qb=el('div','qr'); qb.innerHTML=l.qr; c.appendChild(qb); c.appendChild(el('div','note','휴대폰 카메라로 QR 코드를 비추면 열립니다.'));}
-  c.appendChild(el('div','host',l.shown?host(l.shown):host(l.u)));
-  var a=el('a','go','열기 ↗'); a.href=l.u; a.target='_blank'; a.rel='noopener noreferrer';
-  a.setAttribute('aria-label',l.t+' 열기');
+  if(l.dl){c.appendChild(el('div','note','받은 exe를 실행하세요. "Windows의 PC 보호" 창이 뜨면 "추가 정보 → 실행"을 누릅니다. 카카오톡 PC버전이 로그인된 PC에서 사용합니다.'));}
+  if(l.cred||l.qr||l.dl)c.classList.add('wide');
+  var a=el('a','stretch'); a.href=href; a.target='_blank'; a.rel='noopener noreferrer';
+  a.setAttribute('aria-label',l.t+(l.dl?' 설치파일 받기':' 열기'));
   c.appendChild(a);
   return c;
 }
 
 var q='';
-var CATS=['업무관련','수임관련','보수관련','기타'];
 function render(){
-  var g=document.getElementById('grid'); g.textContent=''; var total=0;
-  CATS.forEach(function(name){
-    var items=LINKS.filter(function(l){return l.c===name&&(!q||(l.t+' '+l.d+' '+name+' '+host(l.u)).toLowerCase().indexOf(q)>-1)});
+  var g=document.getElementById('grid'), chips=document.getElementById('chips');
+  g.textContent=''; chips.textContent=''; var total=0;
+  CATS.forEach(function(cat){
+    var items=LINKS.filter(function(l){return l.c===cat.name&&(!q||(l.t+' '+l.d+' '+cat.name+' '+host(l.u||'')).toLowerCase().indexOf(q)>-1)});
     if(!items.length)return;
     total+=items.length;
-    var sec=el('div','cat'); var h=el('h2',null,name); h.appendChild(el('span','n',items.length+'개')); sec.appendChild(h);
-    var grid=el('div','grid'); items.forEach(function(l){grid.appendChild(card(l))}); sec.appendChild(grid); g.appendChild(sec);
+    var sec=el('section','cat'); sec.id='cat-'+cat.id; catVars(sec,cat.id);
+    var h=el('div','cat-h');
+    var bul=el('span','bul'); bul.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+cat.icon+'</svg>';
+    h.appendChild(bul); h.appendChild(el('h2',null,cat.name)); h.appendChild(el('span','n',items.length+'개')); h.appendChild(el('span','rule'));
+    sec.appendChild(h);
+    var grid=el('div','grid'); items.forEach(function(l){grid.appendChild(tile(l))}); sec.appendChild(grid); g.appendChild(sec);
+
+    var ch=el('a','chip'); ch.href='#cat-'+cat.id; catVars(ch,cat.id);
+    ch.appendChild(el('i')); ch.appendChild(document.createTextNode(cat.name)); ch.appendChild(el('span',null,items.length));
+    chips.appendChild(ch);
   });
   if(!total)g.appendChild(el('div','empty','일치하는 링크가 없습니다.'));
-  document.getElementById('count').textContent=total+'개';
+  watch();
+}
+var obs=null;
+function watch(){
+  if(obs)obs.disconnect();
+  if(!('IntersectionObserver' in window))return;
+  obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){
+      document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-current', c.getAttribute('href')==='#'+e.target.id?'true':'false')});
+    }});
+  },{rootMargin:'-130px 0px -60% 0px'});
+  document.querySelectorAll('.cat').forEach(function(s){obs.observe(s)});
 }
 document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
 document.getElementById('logout').addEventListener('click',logout);
