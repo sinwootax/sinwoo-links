@@ -188,6 +188,24 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 @media (max-width:400px){.bar-row{flex-wrap:wrap}.search{flex:1 0 100%}.bar-row>button{flex:1;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* 오늘 할 일 */
+.today{margin:0 0 20px;border-radius:16px;overflow:hidden;background:var(--surface);border:2px solid var(--td);box-shadow:var(--shadow-h);--td:#27378f}
+.today.hot{--td:#c5221f}
+.td-in{display:grid;grid-template-columns:212px minmax(0,1.35fr) minmax(0,1fr)}
+.td-day{background:var(--td);color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.td-day small{font-size:13px;font-weight:500;opacity:.9}.td-day b{font-family:var(--display);font-size:29px;line-height:1.25;white-space:nowrap}
+.td-day strong{margin-top:8px;font-size:17px;line-height:1.4;font-weight:700;word-break:keep-all}.td-day button{margin-top:12px;align-self:flex-start;border:1px solid rgba(255,255,255,.65);background:none;color:#fff;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:500;cursor:pointer}.td-day button:hover{background:rgba(255,255,255,.16)}.td-day button:focus-visible{outline-color:#fff}
+.td-main{padding:14px 20px 16px}.td-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all}
+.dd{flex:none;border-radius:8px;padding:2px 10px;font-size:15px;font-weight:700;background:var(--c-work-bg);color:var(--c-work);font-variant-numeric:tabular-nums}.dd.near{background:#ffe3b0;color:#7a3d00}.dd.now{background:#c5221f;color:#fff}
+.td-l{list-style:none;margin:0;padding:0;display:grid;gap:7px}.td-l li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 9px;align-items:start;font-size:15px;line-height:1.45;word-break:keep-all}.td-l li b{font-weight:700}.td-l li b+span{display:block;font-size:12.5px;color:var(--muted)}
+.tg{justify-self:start;margin-top:1px;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--c-work-bg);color:var(--c-work)}.tg.i{background:var(--c-client-bg);color:var(--c-client)}
+.td-next{border-left:1px solid var(--line);background:var(--soft);padding:14px 18px 16px;display:grid;gap:14px;align-content:start}.td-next .td-h{font-size:14.5px;margin-bottom:6px;gap:8px}.td-next .dd{font-size:12.5px;padding:1px 8px}.td-next .td-l{gap:4px}.td-next .td-l li{font-size:13px}.td-next .td-l li b{font-weight:500}
+.td-all{border-top:1px solid var(--line);padding:14px 20px 18px}.td-nav{display:flex;align-items:center;gap:8px;margin:0 0 10px}.td-nav b{font-family:var(--display);font-size:17px;min-width:104px;text-align:center}.td-nav button{width:36px;height:36px;border:1px solid var(--line);background:var(--surface);border-radius:9px;cursor:pointer;font-size:16px;line-height:1}.td-nav button:disabled{opacity:.35;cursor:default}
+.td-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.td-row>b{font-size:14.5px;white-space:nowrap}.td-row>b small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}.td-row.past{opacity:.5}.td-row.is>b{color:#c5221f}.td-row .td-l li{font-size:14px}
+.td-f{margin:10px 0 0;font-size:12px;color:var(--muted);word-break:keep-all}
+@media (max-width:899px){.td-in{grid-template-columns:minmax(0,1fr)}.td-day{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:13px 16px;gap:0 10px}.td-day>*{grid-column:1}.td-day b{font-size:24px}.td-day strong{margin-top:3px;font-size:15.5px}.td-day button{grid-column:2;grid-row:1/4;margin:0;align-self:center;min-height:40px}.td-main{padding:13px 16px}.td-next{border-left:0;border-top:1px solid var(--line);padding:12px 16px}.td-all{padding:12px 16px 16px}}
+@media (min-width:660px) and (max-width:899px){.td-next{grid-template-columns:1fr 1fr}}
+@media (max-width:400px){.td-row{grid-template-columns:minmax(0,1fr)}.td-l li{grid-template-columns:58px minmax(0,1fr)}}
 /* 한국세무사회 로고 (kacpta-logo) */
 .kt-logo{flex:none;width:46px;height:46px;box-sizing:border-box;padding:2px;border-radius:50%;background:#fff}
 </style>
@@ -229,6 +247,12 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
       <a href="https://www.swtax.co.kr/" target="_blank" rel="noopener noreferrer">홈페이지 www.swtax.co.kr ↗</a>
     </div>
   </header>
+
+  <section class="today" id="today" aria-label="오늘 할 일">
+    <div class="td-in"><div class="td-day"><small id="tdy"></small><b id="tdd"></b><strong id="tds"></strong><button type="button" id="tdb" aria-expanded="false" aria-controls="tda">월별 일정 보기</button></div>
+    <div class="td-main" id="tdm"></div><div class="td-next" id="tdn"></div></div>
+    <div class="td-all" id="tda" hidden></div>
+  </section>
 
   <div class="layout">
   <aside class="side" aria-label="전체 목록">
@@ -278,7 +302,7 @@ function unlock(key){
     KEY = key;
     document.getElementById('gate').hidden = true;
     document.getElementById('app').hidden = false;
-    renderSide(); render();
+    renderToday(); renderSide(); render();
   });
 }
 function saveKey(key){
@@ -374,6 +398,87 @@ function tile(l){
   c.appendChild(a);
   return c;
 }
+
+/* ---------- 오늘 할 일: 2027년 세금·4대보험 일정 ----------
+   날짜는 법정기한으로 적고, 토·일·공휴일이면 다음 평일로 자동으로 넘긴다. 임시공휴일이 생기면 HOL에 추가. 't'=세금 'i'=4대보험 */
+var SCH=(function(){
+  var Y=2027, HOL={'1-1':'신정','2-6':'설 연휴','2-7':'설날','2-8':'설 연휴','2-9':'설 대체공휴일','3-1':'삼일절','5-1':'노동절','5-3':'노동절 대체공휴일','5-5':'어린이날','5-13':'부처님오신날','6-6':'현충일','7-17':'제헌절','7-19':'제헌절 대체공휴일','8-15':'광복절','8-16':'광복절 대체공휴일','9-14':'추석 연휴','9-15':'추석','9-16':'추석 연휴','10-3':'개천절','10-4':'개천절 대체공휴일','10-9':'한글날','10-11':'한글날 대체공휴일','12-25':'성탄절','12-27':'성탄절 대체공휴일'};
+  var L=[];
+  function add(m,d,k,t,n){L.push([m,d,k,t,n||''])}
+  for(var m=1;m<=12;m++){ var p=m===1?12:m-1, e=new Date(Date.UTC(Y,m,0)).getUTCDate();
+    add(m,10,'t','원천세·지방소득세 신고·납부 ('+p+'월 지급분)', m===1?'반기납부 거래처는 2026년 7~12월분':m===7?'반기납부 거래처는 1~6월분':'');
+    add(m,10,'i','4대보험료 납부 ('+p+'월분)');
+    add(m,10,'t','주민세 종업원분 ('+p+'월 급여)','월평균 급여총액 1억 8천만원을 넘는 사업장만');
+    add(m,15,'i','국민연금·고용·산재 취득·상실 신고 ('+p+'월 입·퇴사자)','건강보험은 입·퇴사일부터 14일 이내');
+    add(m,15,'i','일용직 근로내용확인신고 ('+p+'월 근무분)');
+    if(m===1){ add(m,e,'t','급여 간이지급명세서 (2026년 하반기분)','반기 제출은 이번이 마지막. 1월 지급분부터 매월 제출'); add(m,e,'t','사업·기타소득 간이지급명세서, 일용 지급명세서 (12월분)'); }
+    else{ add(m,e,'t','간이지급명세서·일용 지급명세서 ('+p+'월 지급분)','급여·사업·기타소득. 급여도 올해부터 매월 제출'+(m===7?'. 상반기 급여분을 못 냈으면 이날까지 내야 미제출 가산세가 없음':''));
+      add(m,e,'i','고용·산재 월 보수 신고 ('+p+'월 지급분)','급여 간이지급명세서를 냈으면 따로 안 해도 됨'); }
+  }
+  add(1,25,'t','부가가치세 2기 확정신고·납부','법인·개인 일반과세자, 간이과세자(1년분)');
+  add(2,10,'t','면세사업자 사업장현황신고','병의원·학원·주택임대 등');
+  add(2,28,'t','이자·배당·기타소득 지급명세서 (2026년분)');
+  add(3,10,'t','연말정산 신고, 근로·퇴직·사업소득 지급명세서 (2026년분)','연말정산 환급 신청 포함');
+  add(3,15,'i','고용·산재 보수총액신고 (2026년분)','연 1회 신고는 이번이 마지막');
+  add(3,31,'t','법인세 신고·납부','12월 결산법인');
+  add(3,31,'i','건강보험 보수총액 통보 (2026년분)','급여 간이지급명세서를 낸 사업장은 생략. 공단 안내 확인');
+  add(3,31,'i','건설업 고용·산재 확정·개산보험료 신고');
+  add(4,25,'t','부가가치세 1기 예정신고·납부','법인. 개인과 소규모 법인은 예정고지 납부');
+  add(4,30,'t','법인지방소득세 신고·납부','12월 결산법인');
+  add(4,30,'t','성실신고확인 법인 법인세 신고·납부');
+  add(5,31,'t','종합소득세·개인지방소득세 신고·납부','2026년 귀속');
+  add(5,31,'t','양도소득세 확정신고·납부','2026년 양도분');
+  add(5,31,'t','성실신고확인 법인 법인지방소득세');
+  add(5,31,'i','개인사업장 대표자 건강보험 보수 통보, 국민연금 소득총액신고','국민연금은 공단이 안내한 대상자만');
+  add(6,30,'t','성실신고확인대상 종합소득세 신고·납부','개인지방소득세 포함');
+  add(6,30,'t','사업용계좌 신고','올해 새로 복식부기의무자가 된 개인');
+  add(6,30,'t','해외금융계좌 신고');
+  add(6,30,'t','원천세 반기납부 신청 (하반기분)');
+  add(6,30,'i','성실신고 대표자 건강보험 보수 통보');
+  add(7,25,'t','부가가치세 1기 확정신고·납부','법인·개인 일반과세자. 간이과세자는 예정부과 납부');
+  add(7,31,'t','재산세 1기분 납부','건축물, 주택 절반 (고지서)');
+  add(8,31,'t','법인세 중간예납','12월 결산법인');
+  add(8,31,'t','주민세 사업소분 신고·납부');
+  add(9,30,'t','재산세 2기분 납부','토지, 주택 절반 (고지서)');
+  add(9,30,'t','종합부동산세 합산배제 신고');
+  add(10,25,'t','부가가치세 2기 예정신고·납부','법인. 개인과 소규모 법인은 예정고지 납부');
+  add(11,30,'t','종합소득세 중간예납','고지서 납부 또는 추계액 신고');
+  add(12,15,'t','종합부동산세 납부');
+  add(12,31,'t','원천세 반기납부 신청 (2028년 상반기분)');
+  var DAY=864e5, W='일월화수목금토', G={};
+  function off(t){var d=new Date(t),w=d.getUTCDay();return w===0||w===6||!!HOL[(d.getUTCMonth()+1)+'-'+d.getUTCDate()]}
+  L.forEach(function(x){var t=Date.UTC(Y,x[0]-1,x[1]),o=t;while(off(t))t+=DAY;var g=G[t]||(G[t]={t:t,o:{},a:[]});if(t!==o)g.o[x[1]]=x[0]+'월 '+x[1]+'일';g.a.push(x)});
+  var BIG=/부가가치세|법인세 신고|종합소득세|연말정산|보수총액신고|중간예납/;
+  var gs=Object.keys(G).map(function(k){var g=G[k];g.a=g.a.map(function(x,i){return[x,i]}).sort(function(a,b){return(BIG.test(b[0][3])-BIG.test(a[0][3]))||a[1]-b[1]}).map(function(x){return x[0]});return g}).sort(function(a,b){return a.t-b.t});
+  function fmt(t){var d=new Date(t);return(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일('+W[d.getUTCDay()]+')'}
+  return{Y:Y,DAY:DAY,g:gs,fmt:fmt,hol:function(t){var d=new Date(t);return HOL[(d.getUTCMonth()+1)+'-'+d.getUTCDate()]||''},off:off};
+})();
+var tdMonth=null, tdShown=null;
+function tdNow(){var n=new Date(Date.now()+324e5);return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())}   // 한국 날짜
+function tdList(a,note){var u=el('ul','td-l');a.forEach(function(x){var l=el('li');l.appendChild(el('span','tg'+(x[2]==='i'?' i':''),x[2]==='i'?'4대보험':'세금'));var b=el('div');b.appendChild(el('b',null,x[3]));if(note&&x[4])b.appendChild(el('span',null,x[4]));l.appendChild(b);u.appendChild(l)});return u}
+function tdBadge(n){return el('span','dd'+(n===0?' now':n<=3?' near':''),n===0?'오늘':'D-'+n)}
+function renderToday(){
+  var now=tdNow(), $=function(i){return document.getElementById(i)}, d=new Date(now), up=SCH.g.filter(function(g){return g.t>=now}), m=$('tdm'), n=$('tdn');
+  tdShown=now; if(tdMonth==null)tdMonth=d.getUTCFullYear()===SCH.Y?d.getUTCMonth():d.getUTCFullYear()<SCH.Y?0:11;
+  $('tdy').textContent=d.getUTCFullYear()+'년 · 오늘'+(d.getUTCFullYear()===SCH.Y&&SCH.hol(now)?' · '+SCH.hol(now):''); $('tdd').textContent=SCH.fmt(now).replace('(',' (');
+  m.textContent='';n.textContent='';
+  var f=up[0], hot=f&&f.t===now; $('today').classList.toggle('hot',!!hot);
+  if(!f){$('tds').textContent='등록된 일정이 없습니다';m.appendChild(el('p','td-f',SCH.Y+'년 일정까지 들어 있습니다. 새해 일정을 추가해 주세요.'));renderMonth(now);return}
+  var left=Math.round((f.t-now)/SCH.DAY);
+  $('tds').textContent=hot?'오늘 마감 '+f.a.length+'건':'다음 마감까지 '+left+'일';
+  var h=el('p','td-h');h.appendChild(tdBadge(left));h.appendChild(document.createTextNode(hot?'오늘까지 끝낼 일':'지금 준비할 일 · '+SCH.fmt(f.t)+' 마감'));m.appendChild(h);m.appendChild(tdList(f.a,true));
+  up.slice(1,3).forEach(function(g){var b=el('div'),h=el('p','td-h');h.appendChild(tdBadge(Math.round((g.t-now)/SCH.DAY)));h.appendChild(document.createTextNode(SCH.fmt(g.t)+' 마감'));b.appendChild(h);b.appendChild(tdList(g.a));n.appendChild(b)});
+  renderMonth(now);
+}
+function renderMonth(now){
+  var a=document.getElementById('tda');a.textContent='';var v=el('div','td-nav');
+  [['‹',-1,'이전 달'],0,['›',1,'다음 달']].forEach(function(x){if(!x){v.appendChild(el('b',null,SCH.Y+'년 '+(tdMonth+1)+'월'));return}var b=el('button',null,x[0]);b.type='button';b.setAttribute('aria-label',x[2]);b.disabled=tdMonth+x[1]<0||tdMonth+x[1]>11;b.onclick=function(){tdMonth+=x[1];renderMonth(tdNow());var q=a.querySelectorAll('.td-nav button')[x[1]<0?0:1];if(!q.disabled)q.focus()};v.appendChild(b)});a.appendChild(v);
+  SCH.g.filter(function(g){return new Date(g.t).getUTCMonth()===tdMonth}).forEach(function(g){var r=el('div','td-row'+(g.t<now?' past':g.t===now?' is':'')),b=el('b',null,SCH.fmt(g.t)),o=Object.keys(g.o).map(function(k){return g.o[k]});if(o.length)b.appendChild(el('small',null,'원래 '+o.join(', ')));r.appendChild(b);r.appendChild(tdList(g.a,true));a.appendChild(r)});
+  a.appendChild(el('p','td-f','토·일·공휴일이면 다음 평일로 넘긴 날짜입니다. 임시공휴일이나 기한 연장은 국세청·공단 공지를 확인하세요.'));
+}
+document.getElementById('tdb').onclick=function(){var a=document.getElementById('tda');a.hidden=!a.hidden;this.setAttribute('aria-expanded',!a.hidden);this.textContent=a.hidden?'월별 일정 보기':'월별 일정 닫기'};
+function tdTick(){if(KEY&&tdShown!==tdNow())renderToday()}
+setInterval(tdTick,60000);document.addEventListener('visibilitychange',tdTick);
 
 var q='';
 function render(){
