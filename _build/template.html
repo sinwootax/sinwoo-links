@@ -63,7 +63,7 @@ h1{font-family:var(--display);font-size:clamp(20px,3.4vw,26px);line-height:1.25;
 .office .nums{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
 .office a{color:var(--accent);text-decoration:none;font-weight:500}
 .office a:hover{text-decoration:underline}
-@media (max-width:600px){.office{text-align:left}.office .nums{justify-content:flex-start}}
+@media (max-width:660px){.office{text-align:left}.office .nums{justify-content:flex-start}}
 
 /* 고정 바 */
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
@@ -185,6 +185,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
   .tile h3{font-size:14px}
   .cats{gap:24px}
 }
+@media (max-width:400px){.bar-row{flex-wrap:wrap}.search{flex:1 0 100%}.bar-row>button{flex:1;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* 한국세무사회 로고 (kacpta-logo) */
