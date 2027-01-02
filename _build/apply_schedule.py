@@ -1,7 +1,7 @@
 # schedule.json 을 검사해서 index.html 과 _build/template.html 안의 일정 데이터에 넣는다.
 # 사용: python3 _build/apply_schedule.py        (저장소 맨 위 폴더에서)
 # 링크 목록(암호화된 부분)은 건드리지 않는다.
-# f 값: y = 노란 바탕(1년에 한 번 하는 것과 부가세 신고기한), n = 올해 개정
+# f 값: y = 노란 바탕(1년에 한 번 하는 것, 부가세 신고기한, 간이지급명세서·지급명세서), n = 올해 개정
 import json, re, sys, os, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def bad(m): sys.exit('중단: ' + m)
