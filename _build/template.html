@@ -191,20 +191,21 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 /* 오늘 할 일 */
 .today{margin:0 0 20px;border-radius:16px;overflow:hidden;background:var(--surface);border:2px solid var(--td);box-shadow:var(--shadow-h);--td:#27378f}
 .today.hot{--td:#c5221f}
-.td-in{display:grid;grid-template-columns:212px minmax(0,1.35fr) minmax(0,1fr)}
-.td-day{background:var(--td);color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.td-in{display:grid;grid-template-columns:212px minmax(0,1fr)}
+.td-day{grid-row:1/3;background:var(--td);color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .td-day small{font-size:13px;font-weight:500;opacity:.9}.td-day b{font-family:var(--display);font-size:29px;line-height:1.25;white-space:nowrap}
 .td-day strong{margin-top:8px;font-size:17px;line-height:1.4;font-weight:700;word-break:keep-all}.td-day button{margin-top:12px;align-self:flex-start;border:1px solid rgba(255,255,255,.65);background:none;color:#fff;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:500;cursor:pointer}.td-day button:hover{background:rgba(255,255,255,.16)}.td-day button:focus-visible{outline-color:#fff}
 .td-main{padding:14px 20px 16px}.td-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all}
 .dd{flex:none;border-radius:8px;padding:2px 10px;font-size:15px;font-weight:700;background:var(--c-work-bg);color:var(--c-work);font-variant-numeric:tabular-nums}.dd.near{background:#ffe3b0;color:#7a3d00}.dd.now{background:#c5221f;color:#fff}
 .td-l{list-style:none;margin:0;padding:0;display:grid;gap:7px}.td-l li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 9px;align-items:start;font-size:15px;line-height:1.45;word-break:keep-all}.td-l li b{font-weight:700}.td-l li b+span{display:block;font-size:12.5px;color:var(--muted)}
 .tg{justify-self:start;margin-top:1px;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--c-work-bg);color:var(--c-work)}.tg.i{background:var(--c-client-bg);color:var(--c-client)}
-.td-next{border-left:1px solid var(--line);background:var(--soft);padding:14px 18px 16px;display:grid;gap:14px;align-content:start}.td-next .td-h{font-size:14.5px;margin-bottom:6px;gap:8px}.td-next .dd{font-size:12.5px;padding:1px 8px}.td-next .td-l{gap:4px}.td-next .td-l li{font-size:13px}.td-next .td-l li b{font-weight:500}
+.td-next{border-top:1px solid var(--line);background:var(--soft);padding:12px 20px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 18px;align-content:start}.td-next>.td-c{grid-column:1/-1;margin:0 0 -4px;font-size:13px;font-weight:600;color:var(--muted)}.td-next .td-h{font-size:14.5px;margin-bottom:6px;gap:8px}.td-next .dd{font-size:12.5px;padding:1px 8px}.td-next .td-l{gap:4px}.td-next .td-l li{font-size:13px}.td-next .td-l li b{font-weight:500}
 .td-all{border-top:1px solid var(--line);padding:14px 20px 18px}.td-nav{display:flex;align-items:center;gap:8px;margin:0 0 10px}.td-nav b{font-family:var(--display);font-size:17px;min-width:104px;text-align:center}.td-nav button{width:36px;height:36px;border:1px solid var(--line);background:var(--surface);border-radius:9px;cursor:pointer;font-size:16px;line-height:1}.td-nav button:disabled{opacity:.35;cursor:default}
 .td-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.td-row>b{font-size:14.5px;white-space:nowrap}.td-row>b small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}.td-row.past{opacity:.5}.td-row.is>b{color:#c5221f}.td-row .td-l li{font-size:14px}
 .td-f{margin:10px 0 0;font-size:12px;color:var(--muted);word-break:keep-all}
-@media (max-width:899px){.td-in{grid-template-columns:minmax(0,1fr)}.td-day{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:13px 16px;gap:0 10px}.td-day>*{grid-column:1}.td-day b{font-size:24px}.td-day strong{margin-top:3px;font-size:15.5px}.td-day button{grid-column:2;grid-row:1/4;margin:0;align-self:center;min-height:40px}.td-main{padding:13px 16px}.td-next{border-left:0;border-top:1px solid var(--line);padding:12px 16px}.td-all{padding:12px 16px 16px}}
-@media (min-width:660px) and (max-width:899px){.td-next{grid-template-columns:1fr 1fr}}
+@media (max-width:899px){.td-in{grid-template-columns:minmax(0,1fr)}.td-day{grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:13px 16px;gap:0 10px}.td-day>*{grid-column:1}.td-day b{font-size:24px}.td-day strong{margin-top:3px;font-size:15.5px}.td-day button{grid-column:2;grid-row:1/4;margin:0;align-self:center;min-height:40px}.td-main{padding:13px 16px}.td-next{padding:12px 16px}.td-all{padding:12px 16px 16px}}
+@media (min-width:900px){.td-main .td-l{grid-template-columns:1fr 1fr;gap:7px 24px}.td-day{justify-content:flex-start}.td-next .td-l li{grid-template-columns:auto minmax(0,1fr)}.td-next .tg{min-width:54px;text-align:center;padding:1px 4px}}
+@media (max-width:659px){.td-next{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:400px){.td-row{grid-template-columns:minmax(0,1fr)}.td-l li{grid-template-columns:58px minmax(0,1fr)}}
 /* 한국세무사회 로고 (kacpta-logo) */
 .kt-logo{flex:none;width:46px;height:46px;box-sizing:border-box;padding:2px;border-radius:50%;background:#fff}
@@ -461,13 +462,14 @@ function renderToday(){
   var now=tdNow(), $=function(i){return document.getElementById(i)}, d=new Date(now), up=SCH.g.filter(function(g){return g.t>=now}), m=$('tdm'), n=$('tdn');
   tdShown=now; if(tdMonth==null)tdMonth=d.getUTCFullYear()===SCH.Y?d.getUTCMonth():d.getUTCFullYear()<SCH.Y?0:11;
   $('tdy').textContent=d.getUTCFullYear()+'년 · 오늘'+(d.getUTCFullYear()===SCH.Y&&SCH.hol(now)?' · '+SCH.hol(now):''); $('tdd').textContent=SCH.fmt(now).replace('(',' (');
-  m.textContent='';n.textContent='';
+  m.textContent='';n.textContent='';n.hidden=true;
   var f=up[0], hot=f&&f.t===now; $('today').classList.toggle('hot',!!hot);
   if(!f){$('tds').textContent='등록된 일정이 없습니다';m.appendChild(el('p','td-f',SCH.Y+'년 일정까지 들어 있습니다. 새해 일정을 추가해 주세요.'));renderMonth(now);return}
   var left=Math.round((f.t-now)/SCH.DAY);
   $('tds').textContent=hot?'오늘 마감 '+f.a.length+'건':'다음 마감까지 '+left+'일';
   var h=el('p','td-h');h.appendChild(tdBadge(left));h.appendChild(document.createTextNode(hot?'오늘까지 끝낼 일':'지금 준비할 일 · '+SCH.fmt(f.t)+' 마감'));m.appendChild(h);m.appendChild(tdList(f.a,true));
-  up.slice(1,3).forEach(function(g){var b=el('div'),h=el('p','td-h');h.appendChild(tdBadge(Math.round((g.t-now)/SCH.DAY)));h.appendChild(document.createTextNode(SCH.fmt(g.t)+' 마감'));b.appendChild(h);b.appendChild(tdList(g.a));n.appendChild(b)});
+  var nx=up.slice(1).filter(function(g){return g.t-now<=31*SCH.DAY});n.hidden=!nx.length;if(nx.length)n.appendChild(el('p','td-c','앞으로 31일 일정 · '+SCH.fmt(now+31*SCH.DAY)+'까지'));
+  nx.forEach(function(g){var b=el('div'),h=el('p','td-h');h.appendChild(tdBadge(Math.round((g.t-now)/SCH.DAY)));h.appendChild(document.createTextNode(SCH.fmt(g.t)+' 마감'));b.appendChild(h);b.appendChild(tdList(g.a));n.appendChild(b)});
   renderMonth(now);
 }
 function renderMonth(now){
